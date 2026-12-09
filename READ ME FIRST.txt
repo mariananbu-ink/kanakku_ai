@@ -1,0 +1,86 @@
+===========================================================
+  KANAKKU AI 3.2 - GST Billing, Inventory & Accounting
+  Node.js edition
+  Developed & Powered by Marian Anbu Juwan
+===========================================================
+
+  Runs on THIS computer (offline, data stays here) or on
+  your web hosting (online). Same app, same features as
+  Kanakku AI 2.2 (PHP), rebuilt on Node.js.
+
+
+-----------------------------------------------------------
+  OFFLINE ON THIS COMPUTER
+-----------------------------------------------------------
+
+  1. Extract this ZIP first (Right-click > Extract All).
+     Keep the "app" folder next to the launchers.
+
+  2. WINDOWS (recommended): double-click
+       "Kanakku AI Control Panel.hta"
+     and press "Install now". It installs for your
+     Windows account, adds Desktop / Start-menu icons,
+     and next time UPDATES the installed copy (your data
+     is kept). Or double-click the launcher instead:
+
+       Windows ..... Kanakku AI - Windows.bat
+       Mac ......... Kanakku AI - Mac.command
+                     (right-click > Open the first time)
+       Linux ....... Kanakku AI - Linux.sh
+
+     Needs Node.js 22.13 or newer. If this computer does
+     not have it, the first start downloads the official
+     portable Node.js (about 30 MB, one time, no admin
+     rights) into app/desktop/node.
+
+  3. The setup screen opens in your browser. Choose
+     "This computer (offline)", enter your business
+     and an admin password. Done.
+
+  - App address:  http://127.0.0.1:8484
+  - Stop / restart: Kanakku AI Control Panel (Windows),
+                  the "Stop" / "Restart" launchers, or the
+                  user menu inside the app (top right)
+  - "Kanakku AI is not running" after a power cut or
+    crash? Press Start or Restart on that page
+    (Windows), or open the desktop shortcut again.
+  - Your data:    app/data/kanakku.sqlite
+  - Backups:      app/data/backups (automatic, daily)
+                  Back up / restore: Settings > Backup &
+                  restore, or the Control Panel (Windows)
+  - Phones on the same Wi-Fi: Settings > Devices & offline
+
+
+-----------------------------------------------------------
+  ALREADY USING KANAKKU AI 2.x (PHP) ON THIS COMPUTER?
+-----------------------------------------------------------
+
+  Open "Kanakku AI Control Panel.hta" from this folder and
+  press "Update". It backs up your data, stops the PHP
+  version and switches the same copy to Node.js. Your
+  invoices, customers, stock, ledgers and logins stay as
+  they are (same database, same passwords).
+
+
+-----------------------------------------------------------
+  UPDATES
+-----------------------------------------------------------
+
+  The version is shown at the bottom of the sidebar and in
+  Settings > Updates. When a new version is published,
+  Kanakku AI shows "Update available" with the list of
+  changes. Press "Update now": your data is backed up
+  first, only the program files are replaced, and the app
+  restarts by itself.
+
+
+-----------------------------------------------------------
+  MOVING TO ANOTHER COMPUTER (or from the PHP edition)
+-----------------------------------------------------------
+
+  Settings > Backup & restore > Download backup on one
+  computer, then Restore that file on the other. Backups
+  from the PHP edition (2.x) restore here too.
+
+  Developed & Powered by Marian Anbu Juwan
+===========================================================

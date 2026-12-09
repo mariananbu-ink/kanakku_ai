@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="x-ua-compatible" content="ie=edge">
+<meta charset="utf-8">
+<title>Kanakku AI - Control Panel</title>
+<hta:application id="kn" applicationname="KanakkuAIControlPanel" border="thin" borderstyle="normal" caption="yes" icon="app/desktop/kanakku.ico" maximizebutton="no" minimizebutton="yes" scroll="yes" selection="no" showintaskbar="yes" singleinstance="yes" sysmenu="yes" contextmenu="no" innerborder="no">
+<!-- Kanakku AI Control Panel & Setup (Windows). Developed & Powered by Marian Anbu Juwan -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#121214;color:#e9e8ec;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:13.5px}
+a{color:#ff8a94;text-decoration:none;cursor:pointer}
+a:hover{text-decoration:underline}
+.wrap{padding:22px 26px 14px}
+.head{text-align:center}
+.logo{width:74px;height:74px;margin:0 auto 12px;background:#fff;border-radius:18px;border:3px solid #d11a2a;box-shadow:0 8px 26px rgba(209,26,42,.35);padding:10px}
+h1{margin:0;font-size:25px;font-weight:700;color:#fff}
+.sub{color:#a4a2ab;margin:4px 0 0}
+.title{margin:20px 0 6px;text-align:center;font-size:20px;font-weight:700}
+.title.amber{color:#f5b52e}.title.green{color:#3ddc84}.title.red{color:#ff5b68}
+.lead{text-align:center;color:#c9c7cf;line-height:1.55;margin:0 0 16px}
+.lead b{color:#fff}
+.big{display:block;width:100%;border:0;border-radius:14px;padding:16px 18px;background:#d11a2a;background:linear-gradient(135deg,#ea3343,#c4111f 60%,#8e0e1b);color:#fff;cursor:pointer;text-align:center;box-shadow:0 10px 26px rgba(209,26,42,.32);font-family:inherit}
+.big:hover{background:#e0202f}
+.big b{display:block;font-size:19px;font-weight:700}
+.big span{display:block;font-size:12.5px;color:#ffd9dd;margin-top:3px}
+.big[disabled]{opacity:.55;cursor:default}
+.box{background:#1a1a1e;border:1px solid #2b2b31;border-radius:14px;padding:14px 16px;margin-top:14px}
+.box h3{margin:0 0 10px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#a4a2ab}
+.box ol{margin:0;padding-left:20px;line-height:1.6;color:#c9c7cf}
+.status{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;background:#1a1a1e;border:1px solid #2b2b31;border-radius:14px;padding:12px 14px;margin-top:16px}
+.dot{width:12px;height:12px;border-radius:50%;background:#6b6b74;margin-right:12px;-ms-flex:0 0 12px;flex:0 0 12px}
+.dot.on{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+.dot.off{background:#ef4444;box-shadow:0 0 0 4px rgba(239,68,68,.18)}
+.status .t{-ms-flex:1;flex:1}
+.status b{display:block;font-size:15px;color:#fff}
+.status small{color:#a4a2ab}
+.row{display:-ms-flexbox;display:flex;margin:10px -5px 0}
+.row>*{-ms-flex:1;flex:1;margin:0 5px}
+.btn{display:block;border:1px solid #34343b;background:#222227;color:#f1f0f2;border-radius:11px;padding:10px 8px;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;text-align:center}
+.btn:hover{border-color:#d11a2a;background:#2a1a1d}
+.btn .ic{display:block;font-size:18px;margin-bottom:2px}
+.btn.red{background:#d11a2a;border-color:#d11a2a;color:#fff}
+.btn.red:hover{background:#e0202f}
+.btn[disabled]{opacity:.45;cursor:default}
+.path{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;background:#0d0d0f;border:1px solid #2b2b31;border-radius:10px;padding:8px 10px;margin-bottom:12px}
+.path code{-ms-flex:1;flex:1;font-family:Consolas,monospace;font-size:12px;color:#e9e8ec;word-break:break-all}
+.path .btn{padding:6px 10px;margin-left:8px;-ms-flex:0 0 auto;flex:0 0 auto}
+.bk{display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center;padding:7px 0;border-top:1px dashed #2b2b31;font-size:12.5px}
+.bk:first-child{border-top:0}
+.bk span{-ms-flex:1;flex:1;color:#c9c7cf}
+.bk small{color:#8b8993;margin-right:10px}
+.check{display:block;margin-top:8px;color:#c9c7cf;cursor:pointer}
+.check input{margin-right:6px;vertical-align:middle}
+.more{text-align:center;margin-top:14px}
+.more a{color:#a4a2ab}
+.msg{display:none;margin-top:12px;border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.45;word-break:break-word}
+.msg.ok{display:block;background:#0f2a1a;border:1px solid #1f6f3e;color:#9ff0bf}
+.msg.err{display:block;background:#2e1013;border:1px solid #7a1d27;color:#ffb3ba}
+.msg.busy{display:block;background:#1d1d22;border:1px solid #34343b;color:#e9e8ec}
+.foot{border-top:1px solid #222227;margin-top:18px;padding:12px 26px 16px;text-align:center;color:#8b8993;font-size:12px}
+.foot a{margin:0 6px}
+.foot code{display:block;margin-top:6px;font-family:Consolas,monospace;font-size:11px;color:#5d5b64;word-break:break-all}
+.credit{margin-top:6px;color:#6b6973}
+.credit i{color:#ff5b68;font-style:normal}
+.hide{display:none}
+/* square window: compact header, two columns */
+.wrap{padding:18px 24px 10px}
+.head{text-align:left;display:-ms-flexbox;display:flex;-ms-flex-align:center;align-items:center}
+.head .logo{width:58px;height:58px;margin:0 14px 0 0;border-radius:14px;padding:7px;-ms-flex:0 0 58px;flex:0 0 58px}
+.head .logo svg{width:40px;height:40px}
+.head h1{font-size:22px}
+.head .ver{margin-left:auto;font-size:11.5px;color:#a4a2ab;background:#1a1a1e;border:1px solid #2b2b31;border-radius:20px;padding:4px 10px;white-space:nowrap}
+.title{margin:14px 0 4px;text-align:left}
+.lead{text-align:left;margin:0 0 12px}
+.cols{display:-ms-flexbox;display:flex;margin:0 -8px}
+.cols>.col{-ms-flex:1 1 0px;flex:1 1 0;margin:0 8px;min-width:0}
+.cols .box:first-child,.cols .status:first-child{margin-top:0}
+.foot{margin-top:10px;padding:10px 24px 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="logo"><svg width="54" height="54" viewBox="0 0 100 100" fill="none" stroke="#111" stroke-width="5" stroke-linecap="square"><path d="M12 40V16H86V88H50"/><path d="M12 47V88"/><path d="M12 82L36 46"/><path d="M21 68.5L40 88"/></svg></div>
+    <div><h1>Kanakku AI</h1>
+    <p class="sub">GST billing, inventory &amp; accounts. Your data stays on this computer.</p></div>
+    <span class="ver" id="verTxt"></span>
+  </div>
+
+  <!-- ============ UPDATE (an installed copy exists elsewhere) ============ -->
+  <div id="vUpdate" class="hide">
+    <div class="title amber">Already installed on this computer</div>
+    <p class="lead">Kanakku AI is installed in <b id="uDir"></b> (version <b id="uVer"></b>). Keep using that copy so all your invoices stay together. To get this version (<b id="uNew"></b>), update it.</p>
+    <div class="cols"><div class="col">
+    <button class="big" id="btnUpdate" onclick="doUpdate()"><b>Update the installed copy</b><span>With the files in this folder &middot; no download &middot; your data is kept</span></button>
+    </div><div class="col">
+    <div class="box"><ol>
+      <li>A safety backup of your data is taken first, then Kanakku AI is stopped and updated.</li>
+      <li>When the update finishes, open the app from your <b>Kanakku AI</b> shortcut as usual.</li>
+      <li>This folder is not needed after that. You can delete it.</li>
+    </ol></div>
+    </div></div>
+    <div class="more"><a onclick="toggle('uMore')">More options &#9662;</a></div>
+    <div id="uMore" class="box hide">
+      <a class="btn" onclick="openFolder(INSTALLED)">Open the installed folder</a>
+      <a class="btn" style="margin-top:8px" onclick="useHereInstead()">Use this folder as a separate, new copy</a>
+    </div>
+  </div>
+
+  <!-- ============ INSTALL (first time) ============ -->
+  <div id="vInstall" class="hide">
+    <div class="title">Install Kanakku AI</div>
+    <p class="lead">Works fully offline. Installs for your Windows account only &middot; no admin rights needed.</p>
+    <div class="cols"><div class="col">
+    <div class="path"><code id="iDir"></code><a class="btn" onclick="chooseDir()">Change&hellip;</a></div>
+    <button class="big" id="btnInstall" onclick="doInstall()"><b>Install now</b><span>Creates Desktop &amp; Start-menu shortcuts &middot; first start downloads Node.js once (~30 MB) if it is not installed</span></button>
+    </div><div class="col">
+    <div class="box"><ol>
+      <li>Kanakku AI opens in its own window when the installation finishes.</li>
+      <li>Create your business and admin login on the first screen.</li>
+      <li>Use <b>Kanakku AI Control Panel</b> (Start menu) to stop, restart, back up or restore.</li>
+      <li>New versions are announced inside the app (Settings &rarr; Updates) and install with one click.</li>
+    </ol></div>
+    </div></div>
+    <div class="more"><a onclick="toggle('iMore')">More options &#9662;</a></div>
+    <div id="iMore" class="box hide">
+      <a class="btn" onclick="runHere()">Run from this folder without installing</a>
+    </div>
+  </div>
+
+  <!-- ============ CONTROL PANEL (this is the installed copy) ============ -->
+  <div id="vPanel" class="hide">
+    <div class="cols"><div class="col">
+    <div class="status"><span class="dot" id="dot"></span><span class="t"><b id="stTxt">Checking&hellip;</b><small id="stSub">http://127.0.0.1:8484/</small></span><a class="btn red" id="btnOpen" onclick="act('open')" style="padding:8px 14px">Open app</a></div>
+    <div class="row">
+      <a class="btn" id="bStart" onclick="act('start')"><span class="ic">&#9654;</span>Start</a>
+      <a class="btn" id="bRestart" onclick="act('restart')"><span class="ic">&#10227;</span>Restart</a>
+      <a class="btn" id="bStop" onclick="act('stop')"><span class="ic">&#9632;</span>Stop</a>
+    </div>
+    <p style="margin:8px 2px 0;color:#8b8993;font-size:12px">After a power cut or crash, press <b style="color:#e9e8ec">Restart</b> &mdash; it clears any stuck copy and starts fresh.</p>
+    <div class="box">
+      <h3>Settings</h3>
+      <label class="check"><input type="checkbox" id="cAuto" onclick="autostart(this.checked)"> Start Kanakku AI in the background when Windows starts</label>
+      <label class="check"><input type="checkbox" id="cLan" onclick="lan(this.checked)"> Allow phones &amp; other PCs on my Wi-Fi to open it</label>
+      <label class="check"><input type="checkbox" id="cKiosk" onclick="kiosk(this.checked)"> Print bills instantly to the default printer (no dialog)</label>
+    </div>
+    </div><div class="col">
+    <div class="box">
+      <h3>Backup &amp; restore</h3>
+      <div class="row" style="margin-top:0">
+        <a class="btn red" onclick="backup(false)">Back up now</a>
+        <a class="btn" onclick="backup(true)">Back up to folder&hellip;</a>
+        <a class="btn" onclick="restorePick()">Restore&hellip;</a>
+      </div>
+      <div id="bkList" style="margin-top:10px"></div>
+      <p style="margin:8px 0 0;color:#8b8993;font-size:12px">A backup is also made automatically every day. Keep a copy on a pen drive or Google Drive / OneDrive folder.</p>
+    </div>
+    </div></div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+</div>
+<div class="foot">
+  <a onclick="openFolder(HERE)">Open this folder</a>&middot;<a onclick="openLog()">View log</a>&middot;<a onclick="sh.Run('http://127.0.0.1:8484/index.php?r=settings&amp;tab=backup')">Backup settings</a>
+  <code id="hereTxt"></code>
+  <div class="credit"><i>&#9829;</i> Developed &amp; Powered by Marian Anbu Juwan</div>
+</div>
+
+<script type="text/javascript">
+var sh = new ActiveXObject('WScript.Shell');
+var fso = new ActiveXObject('Scripting.FileSystemObject');
+var URL = 'http://127.0.0.1:8484/';
+
+function hereDir() {
+  var h = unescape(document.location.href), p;
+  if (/^file:\/\/\//i.test(h)) p = h.replace(/^file:\/\/\//i, '');          // file:///C:/...
+  else if (/^file:\/\//i.test(h)) p = '//' + h.replace(/^file:\/\//i, '');    // file://server/share (network folder)
+  else p = h;
+  return fso.GetParentFolderName(p.replace(/\//g, '\\'));
+}
+var HERE = hereDir();
+var INSTALLED = null;
+var MODE = 'panel';
+var BASE = HERE;           // the copy the panel controls
+
+function norm(p) { return String(p || '').replace(/\\+$/, '').toLowerCase(); }
+function isApp(dir) { return dir && (fso.FileExists(dir + '\\app\\server.js') || fso.FileExists(dir + '\\app\\router.php')); }
+function isNodeApp(dir) { return dir && fso.FileExists(dir + '\\app\\server.js'); }
+function q(p) { return '"' + String(p).replace(/\\+$/, '') + '"'; }
+function $(id) { return document.getElementById(id); }
+function show(id, on) { $(id).className = on ? $(id).className.replace(/\s*hide/g, '') : ($(id).className.indexOf('hide') < 0 ? $(id).className + ' hide' : $(id).className); }
+function toggle(id) { show(id, $(id).className.indexOf('hide') >= 0); }
+function say(t, kind) { var m = $('msg'); m.className = 'msg ' + (kind || 'ok'); m.innerText = t; }
+
+function versionOf(dir) {
+  try {
+    var f = dir + '\\app\\lib\\config.js', re = /APP_VERSION = '([^']+)'/, sfx = '';
+    if (!fso.FileExists(f)) { f = dir + '\\app\\app\\bootstrap.php'; re = /APP_VERSION', '([^']+)'/; sfx = ' (PHP)'; }
+    if (!fso.FileExists(f)) return '?';
+    var t = fso.OpenTextFile(f, 1).ReadAll();
+    var m = re.exec(t);
+    return m ? m[1] + sfx : '?';
+  } catch (e) { return '?'; }
+}
+
+function findInstalled() {
+  var d = null;
+  try { d = sh.RegRead('HKCU\\Software\\KanakkuAI\\InstallDir'); } catch (e) { d = null; }
+  if (isApp(d)) return String(d).replace(/\\+$/, '');
+  try {
+    var lnk = sh.SpecialFolders('Desktop') + '\\Kanakku AI.lnk';
+    if (fso.FileExists(lnk)) {
+      var t = sh.CreateShortcut(lnk).TargetPath;
+      var dir = fso.GetParentFolderName(t);
+      if (isApp(dir)) return dir;
+    }
+  } catch (e2) { }
+  return null;
+}
+
+function readResult(dir) {
+  var f = dir + '\\app\\data\\control-result.txt';
+  if (!fso.FileExists(f)) return '';
+  try {
+    var s = new ActiveXObject('ADODB.Stream'); s.Type = 2; s.Charset = 'utf-8'; s.Open(); s.LoadFromFile(f);
+    var t = s.ReadText(); s.Close(); return t;
+  } catch (e) { return ''; }
+}
+
+function control(dir, action, file) {
+  var res = dir + '\\app\\data\\control-result.txt';
+  try { if (fso.FileExists(res)) fso.DeleteFile(res, true); } catch (e) { }
+  var cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ' + q(dir + '\\app\\desktop\\control.ps1') + ' -Action ' + action + (file ? ' -File ' + q(file) : '');
+  sh.Run(cmd, 0, true);
+  return readResult(dir);
+}
+
+function later(fn) { setTimeout(fn, 60); }
+
+function report(r, okText) {
+  if (!r) { say(okText || 'Done.', 'ok'); return; }
+  var ok = r.indexOf('OK') === 0;
+  say(r.replace(/^(OK|ERR)\s*/, '') || okText || 'Done.', ok ? 'ok' : 'err');
+}
+
+/* ---------------- status ---------------- */
+var busy = false;
+function setStatus(on) {
+  $('dot').className = 'dot ' + (on ? 'on' : 'off');
+  $('stTxt').innerText = on ? 'Kanakku AI is running' : 'Kanakku AI is stopped';
+  $('stSub').innerText = on ? URL + (fso.FileExists(BASE + '\\app\\data\\lan.on') ? '  \u00b7  phone access on' : '') : 'Press Start or Open app';
+  $('bStart').disabled = on; $('bStop').disabled = !on;
+  $('bStart').style.opacity = on ? .45 : 1; $('bStop').style.opacity = on ? 1 : .45;
+}
+function poll() {
+  if (MODE !== 'panel') return;
+  try {
+    var x = new ActiveXObject('MSXML2.XMLHTTP');
+    x.open('GET', URL + 'offline.html?t=' + new Date().getTime(), true);
+    x.onreadystatechange = function () { if (x.readyState === 4) { if (!busy) setStatus(x.status === 200); } };
+    x.send();
+  } catch (e) { setStatus(false); }
+  setTimeout(poll, 2500);
+}
+
+function act(a) {
+  if (busy) return;
+  busy = true;
+  var label = { start: 'Starting', restart: 'Restarting', stop: 'Stopping', open: 'Opening' }[a] || 'Working';
+  say(label + ' Kanakku AI\u2026', 'busy');
+  later(function () {
+    var r = control(BASE, a);
+    busy = false;
+    report(r, label + ' done.');
+  });
+}
+
+/* ---------------- backup ---------------- */
+function fmtDate(d) { function z(n) { return (n < 10 ? '0' : '') + n; } return z(d.getDate()) + '-' + z(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()); }
+function size(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+function listBackups() {
+  var dir = BASE + '\\app\\data\\backups', out = [];
+  if (fso.FolderExists(dir)) {
+    for (var en = new Enumerator(fso.GetFolder(dir).Files); !en.atEnd(); en.moveNext()) {
+      var f = en.item(); var n = f.Name.toLowerCase();
+      if (/\.sqlite$/.test(n) || /\.json\.gz$/.test(n)) out.push({ p: f.Path, n: f.Name, d: new Date(f.DateLastModified), s: f.Size, raw: /\.sqlite$/.test(n) });
+    }
+  }
+  out.sort(function (a, b) { return b.d - a.d; });
+  var h = '';
+  for (var i = 0; i < out.length && i < 5; i++) {
+    var b = out[i];
+    h += '<div class="bk"><span>' + (b.raw ? 'Full backup' : 'Daily auto backup') + '</span><small>' + fmtDate(b.d) + ' \u00b7 ' + size(b.s) + '</small>' +
+      (b.raw ? '<a onclick="restore(\'' + b.p.replace(/\\/g, '\\\\').replace(/'/g, "\\'") + '\')">Restore</a>' : '<a onclick="restoreJson()">How to restore</a>') + '</div>';
+  }
+  $('bkList').innerHTML = h || '<div class="bk"><span>No backups yet &mdash; press <b>Back up now</b>.</span></div>';
+}
+function browseFolder(title) {
+  try {
+    var f = new ActiveXObject('Shell.Application').BrowseForFolder(0, title, 0x51, 0);
+    return f ? f.Self.Path : null;
+  } catch (e) { return null; }
+}
+function backup(pick) {
+  var dest = '';
+  if (pick) { dest = browseFolder('Choose where to save the backup (pen drive, Google Drive or OneDrive folder)'); if (!dest) return; }
+  say('Backing up your data\u2026', 'busy');
+  later(function () { report(control(BASE, 'backup', dest), 'Backup saved.'); listBackups(); });
+}
+function pickFile() {
+  var res = BASE + '\\app\\data\\control-pick.txt';
+  try { if (fso.FileExists(res)) fso.DeleteFile(res, true); } catch (e) { }
+  var ps = "Add-Type -AssemblyName System.Windows.Forms; $o=New-Object System.Windows.Forms.Form -Property @{TopMost=$true}; " +
+    "$d=New-Object System.Windows.Forms.OpenFileDialog; $d.Title='Choose a Kanakku AI backup'; $d.Filter='Kanakku AI backup (*.sqlite)|*.sqlite|All files (*.*)|*.*'; " +
+    "$d.InitialDirectory='" + (BASE + '\\app\\data\\backups').replace(/'/g, "''") + "'; if($d.ShowDialog($o) -eq 'OK'){ [IO.File]::WriteAllText('" + res.replace(/'/g, "''") + "', $d.FileName, [Text.Encoding]::UTF8) }";
+  sh.Run('powershell -NoProfile -STA -WindowStyle Hidden -Command "' + ps.replace(/"/g, '\\"') + '"', 0, true);
+  if (!fso.FileExists(res)) return null;
+  var s = new ActiveXObject('ADODB.Stream'); s.Type = 2; s.Charset = 'utf-8'; s.Open(); s.LoadFromFile(res); var t = s.ReadText(); s.Close();
+  try { fso.DeleteFile(res, true); } catch (e2) { }
+  return t.replace(/^\s+|\s+$/g, '');
+}
+function restorePick() { var f = pickFile(); if (f) restore(f); }
+function restore(file) {
+  if (/\.json(\.gz)?$/i.test(file)) { restoreJson(); return; }
+  if (!confirm('Restore this backup?\n\n' + file + '\n\nKanakku AI will restart. Your current data is saved first as a safety copy, so nothing is lost.')) return;
+  say('Restoring \u2014 Kanakku AI will restart\u2026', 'busy');
+  later(function () { report(control(BASE, 'restore', file), 'Restored.'); listBackups(); });
+}
+function restoreJson() {
+  say('Daily auto backups (.json.gz) are restored inside the app: open Kanakku AI \u2192 Settings \u2192 Backup & restore \u2192 Restore. They also move your books between the desktop and online editions.', 'ok');
+}
+
+/* ---------------- settings ---------------- */
+function startupLnk() { return sh.SpecialFolders('Startup') + '\\Kanakku AI (background).lnk'; }
+function autostart(on) { say('Saving\u2026', 'busy'); later(function () { report(control(BASE, on ? 'autostart-on' : 'autostart-off')); }); }
+function lan(on) {
+  var f = BASE + '\\app\\data\\lan.on';
+  try { if (on) { fso.CreateTextFile(f, true).Close(); } else if (fso.FileExists(f)) { fso.DeleteFile(f, true); } } catch (e) { }
+  if (confirm('Restart Kanakku AI now so this takes effect?')) act('restart'); else say('Saved. It applies the next time Kanakku AI starts.', 'ok');
+}
+
+function kiosk(on) {
+  var f = BASE + '\\app\\data\\kiosk-print.on';
+  try { if (on) { fso.CreateTextFile(f, true).Close(); } else if (fso.FileExists(f)) { fso.DeleteFile(f, true); } } catch (e) { }
+  say(on ? 'Saved. Set your receipt printer as the Windows default printer, then close the app window and open Kanakku AI from its shortcut (sign in once more in that window).' : 'Instant printing turned off. Re-open the app from its shortcut.', 'ok');
+}
+
+/* ---------------- install / update ---------------- */
+function robocopy(src, dst, update) {
+  var x = '';
+  if (update) x = ' /XD ' + q(src + '\\app\\data') + ' ' + q(src + '\\app\\uploads') + ' ' + q(src + '\\app\\storage') + ' ' + q(src + '\\app\\desktop\\php') + ' ' + q(src + '\\app\\desktop\\node') + ' /XF config.php config.json php.ini server.pid desktop.flag lan.on kiosk-print.on';
+  var code = sh.Run('cmd /c robocopy ' + q(src) + ' ' + q(dst) + ' /E /R:1 /W:1 /NP /NFL /NDL /NJH /NJS' + x, 0, true);
+  return code < 8;
+}
+function doUpdate() {
+  if (busy) return; busy = true;
+  $('btnUpdate').disabled = true;
+  say('Taking a safety backup and stopping Kanakku AI\u2026', 'busy');
+  later(function () {
+    try { fso.CopyFile(HERE + '\\app\\desktop\\control.ps1', INSTALLED + '\\app\\desktop\\control.ps1', true); } catch (e) { }
+    if (fso.FileExists(INSTALLED + '\\app\\data\\kanakku.sqlite')) control(INSTALLED, 'backup');
+    control(INSTALLED, 'stop');
+    say('Copying the new version\u2026', 'busy');
+    later(function () {
+      var ok = robocopy(HERE, INSTALLED, true);
+      busy = false;
+      if (!ok) { $('btnUpdate').disabled = false; say('Some files could not be copied. Close Kanakku AI windows and try again.', 'err'); return; }
+      control(INSTALLED, 'open');
+      say('Updated to version ' + versionOf(INSTALLED) + '. Kanakku AI is opening. You can delete this folder now.', 'ok');
+      $('btnUpdate').innerHTML = '<b>Updated \u2713</b><span>Open Kanakku AI from your shortcut as usual</span>';
+    });
+  });
+}
+var TARGET = '';
+function chooseDir() {
+  var d = browseFolder('Choose a folder for Kanakku AI (a "Kanakku AI" folder is created inside it)');
+  if (d) { TARGET = d.replace(/\\+$/, '') + '\\Kanakku AI'; $('iDir').innerText = TARGET; }
+}
+function doInstall() {
+  if (busy) return;
+  if (norm(TARGET) === norm(HERE)) { runHere(); return; }
+  busy = true; $('btnInstall').disabled = true;
+  say('Installing to ' + TARGET + '\u2026', 'busy');
+  later(function () {
+    try { if (!fso.FolderExists(TARGET)) sh.Run('cmd /c mkdir ' + q(TARGET), 0, true); } catch (e) { }
+    var ok = robocopy(HERE, TARGET, false);
+    busy = false;
+    if (!ok || !isApp(TARGET)) { $('btnInstall').disabled = false; say('Could not copy to ' + TARGET + '. Choose another folder (for example D:\\Kanakku AI).', 'err'); return; }
+    sh.Run('powershell -NoProfile -ExecutionPolicy Bypass -File ' + q(TARGET + '\\app\\desktop\\start-windows.ps1'), 1, false);
+    INSTALLED = TARGET; BASE = TARGET;
+    $('btnInstall').innerHTML = '<b>Installed \u2713</b><span>Kanakku AI is starting in its own window</span>';
+    say('Installed. Shortcuts "Kanakku AI" and "Kanakku AI Control Panel" are on your Desktop and Start menu. You can delete this setup folder once the app opens.', 'ok');
+  });
+}
+function runHere() {
+  sh.Run('powershell -NoProfile -ExecutionPolicy Bypass -File ' + q(HERE + '\\app\\desktop\\start-windows.ps1'), 1, false);
+  BASE = HERE; MODE = 'panel'; render();
+  say('Starting Kanakku AI from this folder\u2026', 'busy');
+}
+function useHereInstead() {
+  if (!confirm('Start a separate copy from this folder?\n\nIt will have its own, empty data. Your existing invoices stay in ' + INSTALLED + '.')) return;
+  runHere();
+}
+
+/* ---------------- misc ---------------- */
+function openFolder(d) { try { sh.Run('explorer.exe ' + q(d)); } catch (e) { } }
+function openLog() { var f = BASE + '\\app\\storage\\server-error.log'; if (!fso.FileExists(f) || fso.GetFile(f).Size === 0) f = BASE + '\\app\\storage\\server.log'; if (fso.FileExists(f)) sh.Run('notepad.exe ' + q(f)); else say('No log yet.', 'ok'); }
+
+function render() {
+  show('vUpdate', MODE === 'update'); show('vInstall', MODE === 'install'); show('vPanel', MODE === 'panel');
+  $('hereTxt').innerText = (MODE === 'panel' ? BASE : HERE) + '  \u00b7  v' + versionOf(MODE === 'panel' ? BASE : HERE);
+  if (MODE === 'update') { $('uDir').innerText = INSTALLED; $('uVer').innerText = versionOf(INSTALLED); $('uNew').innerText = versionOf(HERE); }
+  if (MODE === 'install') { TARGET = sh.ExpandEnvironmentStrings('%LOCALAPPDATA%') + '\\Kanakku AI'; $('iDir').innerText = TARGET; }
+  if (MODE === 'panel') { listBackups(); $('cAuto').checked = fso.FileExists(startupLnk()); $('cLan').checked = fso.FileExists(BASE + '\\app\\data\\lan.on'); $('cKiosk').checked = fso.FileExists(BASE + '\\app\\data\\kiosk-print.on'); setStatus(false); poll(); }
+  $('verTxt').innerText = 'v' + versionOf(MODE === 'panel' ? BASE : HERE);
+}
+
+(function init() {
+  // square window (same width and height), centred
+  try { var side = Math.min(760, screen.availHeight - 20, screen.availWidth - 20); window.resizeTo(side, side); window.moveTo(Math.max(0, (screen.availWidth - side) / 2), Math.max(0, (screen.availHeight - side) / 2)); } catch (e) { }
+  INSTALLED = findInstalled();
+  if (INSTALLED && norm(INSTALLED) !== norm(HERE)) MODE = 'update';
+  else if (INSTALLED) MODE = 'panel';
+  else if (fso.FileExists(HERE + '\\app\\data\\kanakku.sqlite') || fso.FileExists(HERE + '\\app\\config.php') || fso.FileExists(HERE + '\\app\\config.json')) MODE = 'panel';
+  else MODE = 'install';
+  var arg = String(kn.commandLine || '');
+  if (/\/panel/i.test(arg) && INSTALLED) { MODE = 'panel'; BASE = INSTALLED; }
+  render();
+})();
+</script>
+</body>
+</html>
